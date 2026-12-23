@@ -1,0 +1,858 @@
+<dashboard version="2" theme="dark">
+    <label>Flows</label>
+    <description>Are the exchanges between SAP and the other systems going well?</description>
+    <definition><![CDATA[
+{
+  "title": "Integration flows",
+  "description": "Are the exchanges between SAP and the other systems going well?",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_integration_monitoring_for_splunk/tabs/overview_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_integration_monitoring_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_integration_monitoring_for_splunk/tabs/errors_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_integration_monitoring_for_splunk/errors",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_integration_monitoring_for_splunk/tabs/sources_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_integration_monitoring_for_splunk/sources",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_integration_monitoring_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_integration_monitoring_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_integration_monitoring_for_splunk/icons/app_flow.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_07": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Integration flows\nAre the exchanges between SAP and the other systems going well?",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_08": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_09": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_integration_monitoring_for_splunk/icons/flow.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_10": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Messages",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_11": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_0"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#E6E9EE"
+          }
+        ]
+      }
+    },
+    "viz_12": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_13": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_integration_monitoring_for_splunk/icons/layers.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_14": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Flows",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_15": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_1"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#E6E9EE"
+          }
+        ]
+      }
+    },
+    "viz_16": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_17": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_integration_monitoring_for_splunk/icons/alert.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_18": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Failed",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_19": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_2"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#DC4E41"
+          }
+        ]
+      }
+    },
+    "viz_20": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_21": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_integration_monitoring_for_splunk/icons/undo.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_22": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "To retry",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_23": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> primary | seriesByName('value') | lastPoint()",
+        "trendDisplay": "off",
+        "sparklineDisplay": "off",
+        "backgroundColor": "transparent",
+        "majorFontSize": 34,
+        "unit": "",
+        "majorColor": "> majorValue | rangeValue(major)"
+      },
+      "dataSources": {
+        "primary": "k_3"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ],
+        "major": [
+          {
+            "to": 1,
+            "value": "#E6E9EE"
+          },
+          {
+            "from": 1,
+            "value": "#E6E9EE"
+          }
+        ]
+      }
+    },
+    "viz_24": {
+      "type": "splunk.column",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "stackMode": "stacked",
+        "seriesColorsByField": {
+          "COMPLETED": "#53A051",
+          "FAILED": "#DC4E41",
+          "RETRY": "#F8BE34",
+          "ESCALATED": "#F1813F"
+        }
+      },
+      "dataSources": {
+        "primary": "s1"
+      },
+      "title": "Messages by status"
+    },
+    "viz_25": {
+      "type": "splunk.pie",
+      "options": {
+        "backgroundColor": "#171A20",
+        "labelDisplay": "valuesAndPercentage",
+        "showDonutHole": true,
+        "seriesColorsByField": {
+          "COMPLETED": "#53A051",
+          "FAILED": "#DC4E41",
+          "RETRY": "#F8BE34",
+          "ESCALATED": "#F1813F"
+        }
+      },
+      "dataSources": {
+        "primary": "s2"
+      },
+      "title": "Status"
+    },
+    "viz_26": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Status": {
+            "width": 110,
+            "rowBackgroundColors": "> table | seriesByName(\"Status\") | matchValue(bg_status)",
+            "rowColors": "> table | seriesByName(\"Status\") | matchValue(fg_status)"
+          },
+          "Flow": {
+            "width": 260
+          },
+          "Last": {
+            "width": 142
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "s3"
+      },
+      "title": "Flows",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_status": [
+          {
+            "match": "OK",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Watch",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Failing",
+            "value": "#7A2E28"
+          }
+        ],
+        "fg_status": [
+          {
+            "match": "OK",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Watch",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Failing",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "`sap_index` sourcetype=sap:cpi:message \n| eval seconds=strptime(LogEnd,\"%Y-%m-%dT%H:%M:%SZ\")-strptime(LogStart,\"%Y-%m-%dT%H:%M:%SZ\"), bad=if(Status=\"FAILED\" OR Status=\"ESCALATED\",1,0)\n| fillnull value=\"-\" Sender Receiver\n| stats count as n sum(bad) as failed avg(seconds) as seconds max(_time) as last by IntegrationFlowName Sender Receiver Status",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "k_0": {
+      "type": "ds.chain",
+      "name": "k_0",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(n) as value\n| fillnull value\n| table value"
+      }
+    },
+    "k_1": {
+      "type": "ds.chain",
+      "name": "k_1",
+      "options": {
+        "extend": "base",
+        "query": "| stats dc(IntegrationFlowName) as value\n| fillnull value\n| table value"
+      }
+    },
+    "k_2": {
+      "type": "ds.chain",
+      "name": "k_2",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(failed) as value\n| fillnull value\n| table value"
+      }
+    },
+    "k_3": {
+      "type": "ds.chain",
+      "name": "k_3",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(eval(if(Status=\"RETRY\",n,0))) as value\n| fillnull value\n| table value"
+      }
+    },
+    "s1": {
+      "type": "ds.search",
+      "name": "s1",
+      "options": {
+        "query": "`sap_index` sourcetype=sap:cpi:message \n| timechart count by Status",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "s2": {
+      "type": "ds.chain",
+      "name": "s2",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(n) as messages by Status\n| table Status messages"
+      }
+    },
+    "s3": {
+      "type": "ds.chain",
+      "name": "s3",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(n) as n sum(failed) as failed sum(eval(n*seconds)) as total max(last) as last values(Sender) as Sender values(Receiver) as Receiver by IntegrationFlowName\n| eval success=round(100*(n-failed)/n,1), seconds=round(total/n,1), status=case(failed=0,\"OK\",success>=95,\"Watch\",true(),\"Failing\"), flow=IntegrationFlowName\n| sort 200 success\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| table status flow Sender Receiver n failed success seconds last\n| rename status AS \"Status\", flow AS \"Flow\", Sender AS \"Sender\", Receiver AS \"Receiver\", n AS \"Messages\", failed AS \"Failed\", success AS \"Success (%)\", seconds AS \"Average (s)\", last AS \"Last\""
+      }
+    }
+  },
+  "inputs": {
+    "in_time": {
+      "type": "input.dropdown",
+      "title": "Period",
+      "options": {
+        "token": "t",
+        "defaultValue": "-24h@h",
+        "items": [
+          {
+            "label": "Last 4 hours",
+            "value": "-4h@m"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "-24h@h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "-7d@h"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "-30d@d"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "node": {
+          "value": "*"
+        },
+        "t": {
+          "value": "-24h@h"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1006,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 130,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 264,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 390,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 32,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 58,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 26,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 255,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 267,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 293,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 261,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_16",
+        "type": "block",
+        "position": {
+          "x": 490,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_17",
+        "type": "block",
+        "position": {
+          "x": 502,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_18",
+        "type": "block",
+        "position": {
+          "x": 528,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_19",
+        "type": "block",
+        "position": {
+          "x": 496,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_20",
+        "type": "block",
+        "position": {
+          "x": 725,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_21",
+        "type": "block",
+        "position": {
+          "x": 737,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_22",
+        "type": "block",
+        "position": {
+          "x": 763,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_23",
+        "type": "block",
+        "position": {
+          "x": 731,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_24",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 298,
+          "w": 930,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_25",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 298,
+          "w": 460,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_26",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 612,
+          "w": 1400,
+          "h": 360
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_time"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

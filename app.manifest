@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "2.0.0",
+  "info": {
+    "title": "SAP Integration Monitoring for Splunk",
+    "id": {
+      "group": null,
+      "name": "sap_integration_monitoring_for_splunk",
+      "version": "1.0.0"
+    },
+    "author": [
+      {
+        "name": "Ali Zemour",
+        "email": "ali.zemour@gmail.com",
+        "company": null
+      }
+    ],
+    "releaseDate": null,
+    "description": "Integration flows of SAP Cloud Integration: failures, success rate, slow and silent flows, messages to send again. 3 alerts.",
+    "classification": {
+      "intendedAudience": "Security, IT Operations",
+      "categories": [
+        "Security, Fraud & Compliance"
+      ],
+      "developmentStatus": "Production/Stable"
+    },
+    "commonInformationModels": null,
+    "license": {
+      "name": null,
+      "text": null,
+      "uri": null
+    },
+    "privacyPolicy": {
+      "name": null,
+      "text": null,
+      "uri": null
+    },
+    "releaseNotes": {
+      "name": "README",
+      "text": "README.txt",
+      "uri": null
+    }
+  },
+  "dependencies": null,
+  "tasks": null,
+  "inputGroups": null,
+  "incompatibleApps": null,
+  "platformRequirements": null,
+  "supportedDeployments": [
+    "_standalone",
+    "_distributed",
+    "_search_head_clustering"
+  ],
+  "targetWorkloads": [
+    "_search_heads"
+  ]
+}
